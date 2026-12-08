@@ -1,0 +1,892 @@
+1
+00:00:00,580 --> 00:00:03,540
+Buenos días, mi nombre es Yaniel Concepción Suárez
+
+2
+00:00:03,540 --> 00:00:05,520
+y en este video voy a presentar mi
+
+3
+00:00:05,520 --> 00:00:08,240
+proyecto llamada el Sistema de Reservas de Salas.
+
+4
+00:00:08,740 --> 00:00:11,720
+Este proyecto consiste en una aplicación web que
+
+5
+00:00:11,720 --> 00:00:14,940
+permite registrar personas, consultar la disponibilidad de diferentes
+
+6
+00:00:14,940 --> 00:00:19,800
+salas, realizar reservaciones, cancelar reservaciones futuras y consultar
+
+7
+00:00:19,800 --> 00:00:21,560
+un resumen diario de las reservas.
+
+8
+00:00:24,420 --> 00:00:27,360
+El objetivo principal es facilitar la administración de
+
+9
+00:00:27,360 --> 00:00:30,160
+las salas y evitar problemas como las reservaciones
+
+10
+00:00:30,160 --> 00:00:32,300
+duplicadas o los conflictos de horarios.
+
+11
+00:00:33,200 --> 00:00:35,900
+El usuario puede seleccionar una fecha, consultar las
+
+12
+00:00:35,900 --> 00:00:38,880
+salas disponibles, elegir un horario y registrar una
+
+13
+00:00:38,880 --> 00:00:39,520
+reservación.
+
+14
+00:00:40,080 --> 00:00:43,660
+También puede consultar las reservaciones realizadas y cancelar
+
+15
+00:00:43,660 --> 00:00:45,240
+aquellas que todavía sean futuras.
+
+16
+00:00:46,060 --> 00:00:48,120
+El sistema trabaja con cuatro salas y cada
+
+17
+00:00:48,120 --> 00:00:50,420
+reservación tiene una duración de 60 minutos.
+
+18
+00:00:50,980 --> 00:00:52,700
+El horario permitido es desde la 8 de
+
+19
+00:00:52,700 --> 00:00:54,520
+la mañana hasta las 5 de la tarde,
+
+20
+00:00:55,060 --> 00:00:56,540
+siendo las 4 de la tarde la última
+
+21
+00:00:56,540 --> 00:00:57,880
+hora de inicio permitida.
+
+22
+00:00:58,300 --> 00:01:01,120
+Además, la fecha es disponible tan ilimitadas a
+
+23
+00:01:01,120 --> 00:01:03,080
+hoy y los próximos 30 días.
+
+24
+00:01:05,260 --> 00:01:08,240
+Para desarrollar este sistema, utilizamos Python con Flask
+
+25
+00:01:08,240 --> 00:01:10,720
+para el backend, MySQL como sistema de base
+
+26
+00:01:10,720 --> 00:01:14,280
+de datos y HTML, CSS y JavaScript para
+
+27
+00:01:14,280 --> 00:01:16,040
+la interfaz del usuario.
+
+28
+00:01:16,200 --> 00:01:19,420
+En el frontend, utilizamos HTML para organizar los
+
+29
+00:01:19,420 --> 00:01:22,180
+elementos de la página, CSS para los estilos
+
+30
+00:01:22,180 --> 00:01:24,780
+visuales y JavaScript para las interacciones.
+
+31
+00:01:25,420 --> 00:01:28,040
+En el backend, utilizamos Python con Flask.
+
+32
+00:01:28,660 --> 00:01:32,980
+Flask recibe las solicitudes del navegador, procesa la
+
+33
+00:01:32,980 --> 00:01:35,760
+información, valida los datos y se comunica con
+
+34
+00:01:35,760 --> 00:01:36,620
+la base de datos.
+
+35
+00:01:37,440 --> 00:01:39,780
+Para la comunicación entre el frontend y el
+
+36
+00:01:39,780 --> 00:01:43,280
+backend, utilizamos Fetch, también conocido como AJAX.
+
+37
+00:01:43,880 --> 00:01:46,240
+Esto permite enviar y recibir información sin tener
+
+38
+00:01:46,240 --> 00:01:47,760
+que recargar toda la página.
+
+39
+00:01:48,560 --> 00:01:50,700
+Para trabajar con la base de datos, utilizamos
+
+40
+00:01:50,700 --> 00:01:53,680
+Flask SQL Alchemy, que permite representar las tablas
+
+41
+00:01:53,680 --> 00:01:55,040
+mediante modelos de Python.
+
+42
+00:01:55,780 --> 00:02:00,500
+Por último, utilizamos MySQL para almacenar permanentemente las
+
+43
+00:02:00,500 --> 00:02:03,140
+personas, las salas y las reservaciones.
+
+44
+00:02:03,860 --> 00:02:06,500
+Esta separación permite que cada parte del sistema
+
+45
+00:02:06,500 --> 00:02:08,699
+tenga una función específica.
+
+46
+00:02:09,419 --> 00:02:11,440
+Ahora voy a explicar cómo está organizado la
+
+47
+00:02:11,440 --> 00:02:12,140
+base de datos.
+
+48
+00:02:15,060 --> 00:02:16,700
+La base de datos se llama Full Stack
+
+49
+00:02:16,700 --> 00:02:19,560
+Salas y tiene tres tablas principales.
+
+50
+00:02:20,200 --> 00:02:22,240
+La primera tabla es Personas.
+
+51
+00:02:22,800 --> 00:02:27,180
+Aquí almacenamos el identificador, el nombre y el
+
+52
+00:02:27,180 --> 00:02:28,940
+correo electrónico de cada persona.
+
+53
+00:02:29,600 --> 00:02:31,900
+La segunda tabla es Recursos.
+
+54
+00:02:32,240 --> 00:02:34,660
+En ella guardamos el identificador de cada sala,
+
+55
+00:02:35,060 --> 00:02:36,860
+su nombre y su categoría.
+
+56
+00:02:37,920 --> 00:02:40,060
+La tercera tabla es Reservas.
+
+57
+00:02:40,580 --> 00:02:43,300
+Esta tabla almacena el identificador de cada persona,
+
+58
+00:02:44,060 --> 00:02:46,660
+el identificador de cada sala, la fecha y
+
+59
+00:02:46,660 --> 00:02:49,280
+hora de inicio y el motivo de la
+
+60
+00:02:49,280 --> 00:02:49,980
+reservación.
+
+61
+00:02:52,250 --> 00:02:55,250
+Las tablas están relacionadas mediante claves foreignías.
+
+62
+00:02:55,650 --> 00:02:58,350
+Por ejemplo, una reservación está asociada con una
+
+63
+00:02:58,350 --> 00:02:59,750
+persona y con una sala.
+
+64
+00:03:00,430 --> 00:03:03,570
+Esto permite identificar quién realizó la reservación y
+
+65
+00:03:03,570 --> 00:03:04,670
+qué sala seleccionó.
+
+66
+00:03:05,390 --> 00:03:07,830
+También tenemos restricciones para evitar duplicados.
+
+67
+00:03:08,510 --> 00:03:10,610
+La primera restricción impide que una misma sala
+
+68
+00:03:10,610 --> 00:03:12,570
+tenga dos reservaciones a la misma hora.
+
+69
+00:03:13,230 --> 00:03:15,770
+La segunda impide que una misma persona tenga
+
+70
+00:03:15,770 --> 00:03:19,910
+dos reservaciones simultáneas, incluso si intenta reservar dos
+
+71
+00:03:19,910 --> 00:03:20,890
+salas diferentes.
+
+72
+00:03:21,690 --> 00:03:24,830
+Estas restricciones son importantes porque protegen la integridad
+
+73
+00:03:24,830 --> 00:03:27,270
+de los datos directamente desde la base de
+
+74
+00:03:27,270 --> 00:03:27,670
+datos.
+
+75
+00:03:28,610 --> 00:03:31,370
+Ahora vamos a la página principal del proyecto.
+
+76
+00:03:33,390 --> 00:03:36,470
+Aquí tenemos las reservas de salas, la fecha,
+
+77
+00:03:37,010 --> 00:03:39,110
+el tipo de sala y la sala, que
+
+78
+00:03:39,110 --> 00:03:40,610
+todos están dentro de Disponibilidad.
+
+79
+00:03:43,390 --> 00:03:45,030
+Escojemos, tenemos cuatro opciones.
+
+80
+00:03:45,310 --> 00:03:46,990
+Voy a dejarla aquí para que pueda ver
+
+81
+00:03:46,990 --> 00:03:48,990
+las cuatro salas.
+
+82
+00:03:49,670 --> 00:03:50,450
+Escojo una sala.
+
+83
+00:03:51,630 --> 00:03:54,250
+Puedo ver todos los horarios disponibles, empezando desde
+
+84
+00:03:54,250 --> 00:03:56,450
+las ocho hasta las cuatro, en bloques de
+
+85
+00:03:56,450 --> 00:03:57,270
+60 minutos.
+
+86
+00:03:59,010 --> 00:04:01,270
+Tenemos que crear una reserva, pero vamos para
+
+87
+00:04:01,270 --> 00:04:01,910
+eso ya mismo.
+
+88
+00:04:02,810 --> 00:04:04,770
+Bajamos de nuevo, registrar una persona.
+
+89
+00:04:05,890 --> 00:04:07,210
+Vamos a decir John.
+
+90
+00:04:15,209 --> 00:04:16,190
+Añadir persona.
+
+91
+00:04:16,610 --> 00:04:18,110
+Persona añadida correctamente.
+
+92
+00:04:18,769 --> 00:04:21,750
+Subimos, seleccionamos John.
+
+93
+00:04:22,730 --> 00:04:26,110
+A las ocho, estudio.
+
+94
+00:04:28,070 --> 00:04:28,870
+Reservar sala.
+
+95
+00:04:29,390 --> 00:04:31,810
+Reserva creada y aquí muestra que no está
+
+96
+00:04:31,810 --> 00:04:32,390
+disponible.
+
+97
+00:04:33,850 --> 00:04:36,490
+Ahora bajamos a reservas del día.
+
+98
+00:04:37,810 --> 00:04:44,790
+Aquí tenemos John a las ocho y Alex
+
+99
+00:04:44,790 --> 00:04:45,450
+a las trece.
+
+100
+00:04:45,790 --> 00:04:46,650
+A las una, perdóname.
+
+101
+00:04:48,950 --> 00:04:52,550
+Bajamos y puedes ver que refleja que hay
+
+102
+00:04:52,550 --> 00:04:54,830
+dos reservaciones de 36 en total.
+
+103
+00:04:56,030 --> 00:05:00,990
+Como hay cuatro salas y nueve bloques horarios
+
+104
+00:05:00,990 --> 00:05:03,970
+por sala, la capacidad total diaria es de
+
+105
+00:05:03,970 --> 00:05:07,350
+36 bloques, obviamente, y el porcentaje de aquí
+
+106
+00:05:07,350 --> 00:05:10,570
+se calcula dividiendo el número de reservaciones entre
+
+107
+00:05:10,570 --> 00:05:14,090
+la capacidad total y multiplicando el resultado por
+
+108
+00:05:14,090 --> 00:05:14,390
+100.
+
+109
+00:05:15,130 --> 00:05:17,970
+El botón aquí que dice actualizar, permite al
+
+110
+00:05:17,970 --> 00:05:21,590
+usuario actualizar la información desde las reservaciones sin
+
+111
+00:05:21,590 --> 00:05:23,290
+tener que recargar toda la página.
+
+112
+00:05:23,770 --> 00:05:26,210
+Tiene una función que se llama Refresh All
+
+113
+00:05:26,210 --> 00:05:28,210
+y da toda la información de nuevo.
+
+114
+00:05:29,570 --> 00:05:31,130
+Ahora vamos a tratar de cancelar.
+
+115
+00:05:32,890 --> 00:05:35,930
+Tenemos dos opciones, volver, que vamos para atrás,
+
+116
+00:05:36,470 --> 00:05:37,290
+o cancelar.
+
+117
+00:05:37,590 --> 00:05:42,310
+Confirmar, se mueve, se refleja aquí, se va
+
+118
+00:05:42,310 --> 00:05:45,970
+arriba y tenemos el mensaje de confirmación.
+
+119
+00:05:46,530 --> 00:05:48,430
+Ahora vamos a F12, DevTools.
+
+120
+00:05:53,850 --> 00:05:58,270
+Vamos a ir, vamos a intentar, ya que
+
+121
+00:05:58,270 --> 00:06:02,690
+tenemos voy a la una, ¿puedo ir a
+
+122
+00:06:02,690 --> 00:06:02,850
+la una?
+
+123
+00:06:05,910 --> 00:06:08,330
+No, no fue.
+
+124
+00:06:08,930 --> 00:06:10,610
+Vamos a intentar a las ocho.
+
+125
+00:06:11,470 --> 00:06:14,170
+A las ocho, seleccionamos una sala y tú
+
+126
+00:06:14,170 --> 00:06:16,370
+puedes ver los mensajes que están usando Fetch
+
+127
+00:06:16,370 --> 00:06:17,990
+y que funcionan.
+
+128
+00:06:18,610 --> 00:06:22,470
+Alex, crea la nueve.
+
+129
+00:06:23,550 --> 00:06:27,050
+Estudio, reservar sala.
+
+130
+00:06:29,910 --> 00:06:31,490
+Reserva creada, 201.
+
+131
+00:06:34,130 --> 00:06:37,830
+Ahora, John, intenta lo mismo.
+
+132
+00:06:38,750 --> 00:06:46,230
+Dice ocupada, estudio, reservar sala, conflicto, 409.
+
+133
+00:06:46,550 --> 00:06:47,270
+Ahí está el código.
+
+134
+00:06:49,670 --> 00:06:59,510
+Ahora, de nuevo, Alex, él tiene, ¿qué sala
+
+135
+00:06:59,510 --> 00:06:59,810
+tiene?
+
+136
+00:07:01,310 --> 00:07:06,490
+Sala 9, él tiene a las 9, debería
+
+137
+00:07:06,490 --> 00:07:12,860
+ser, aquí él tiene a las 13.
+
+138
+00:07:13,960 --> 00:07:21,860
+Vamos a intentar la misma sala, con una
+
+139
+00:07:21,860 --> 00:07:28,440
+zona diferente, ocupada, conflicto, 409, no puede duplicarla
+
+140
+00:07:28,440 --> 00:07:30,480
+a la misma hora y el mismo día.
+
+141
+00:07:32,320 --> 00:07:37,000
+Ahora vamos a decir que Alex quiere reservar
+
+142
+00:07:37,000 --> 00:07:39,520
+a la misma hora otra sala.
+
+143
+00:07:41,520 --> 00:07:48,020
+A las 13, bajamos, reservar, conflicto, 409, no
+
+144
+00:07:48,020 --> 00:07:48,660
+puede hacerlo.
+
+145
+00:07:51,380 --> 00:07:52,900
+Ahora vamos a hacer una reserva en el
+
+146
+00:07:52,900 --> 00:07:53,320
+pasado.
+
+147
+00:07:54,680 --> 00:08:04,500
+5, ninguno disponible, pero selecciona una hora, 400.
+
+148
+00:08:09,340 --> 00:08:12,300
+Ahí tenemos los códigos de error que cuando
+
+149
+00:08:12,300 --> 00:08:15,600
+está cerrado correctamente, cuando hay conflicto y cuando
+
+150
+00:08:15,600 --> 00:08:16,460
+no debería hacerse.
+
+151
+00:08:17,480 --> 00:08:23,140
+Ahora vamos a cerrar esto y podemos ver
+
+152
+00:08:23,140 --> 00:08:26,180
+que como en el CSS usamos el Media
+
+153
+00:08:26,180 --> 00:08:29,340
+Type, que toda la información, aunque se ponga
+
+154
+00:08:29,340 --> 00:08:32,760
+más grande o más pequeño, no se pierda.
+
+155
+00:08:33,500 --> 00:08:35,440
+Se queda todo ahí para que se pueda
+
+156
+00:08:35,440 --> 00:08:38,580
+ver y no hay perdida de información.
+
+157
+00:08:42,230 --> 00:08:45,310
+Yo completé este proyecto solo y por lo
+
+158
+00:08:45,310 --> 00:08:47,470
+tanto yo fui responsable de toda su parte,
+
+159
+00:08:47,750 --> 00:08:50,450
+el backend, el base de datos, el frontend,
+
+160
+00:08:50,650 --> 00:08:52,310
+la integración y las pruebas, todas.
+
+161
+00:08:52,950 --> 00:08:55,230
+Y por eso mismo, una decisión técnica que
+
+162
+00:08:55,230 --> 00:08:57,290
+yo hice fue mostrar cuál era el error
+
+163
+00:08:57,290 --> 00:09:01,570
+usando mensajes para cada conflicto, con el fin
+
+164
+00:09:01,570 --> 00:09:03,570
+de identificar de dónde proviene el problema.
+
+165
+00:09:04,090 --> 00:09:06,390
+Eso fue para el usuario y para el
+
+166
+00:09:06,390 --> 00:09:06,890
+programador.
+
+167
+00:09:08,390 --> 00:09:09,950
+Ahora vamos para el programa.
+
+168
+00:09:11,510 --> 00:09:16,390
+Vamos a app.py. Aquí tenemos, para que
+
+169
+00:09:16,390 --> 00:09:20,450
+se pueda mostrar en mFile, environment, para que
+
+170
+00:09:20,450 --> 00:09:22,610
+se pueda leer todos los datos del environment
+
+171
+00:09:22,610 --> 00:09:25,110
+file y conectarse al base de datos.
+
+172
+00:09:26,610 --> 00:09:29,350
+Aquí tengo el password y todo esto.
+
+173
+00:09:29,590 --> 00:09:31,170
+Tengo esto, no voy a hacer el real,
+
+174
+00:09:31,170 --> 00:09:33,870
+tengo esto, pero no voy a enseñar el
+
+175
+00:09:33,870 --> 00:09:34,690
+real mío.
+
+176
+00:09:36,850 --> 00:09:42,010
+Aquí tenemos mensajes de error y dónde deberían
+
+177
+00:09:42,010 --> 00:09:43,450
+funcionar y no funcionar.
+
+178
+00:09:43,730 --> 00:09:45,310
+Valores for self-time, como tú puedes ver.
+
+179
+00:09:46,670 --> 00:09:47,330
+Eso es un ejemplo.
+
+180
+00:09:48,350 --> 00:09:49,370
+Vamos a modules.
+
+181
+00:09:51,250 --> 00:09:54,730
+Aquí fue donde yo definí la base de
+
+182
+00:09:54,730 --> 00:09:57,770
+datos utilizando SQL Alchemy, como tú puedes ver.
+
+183
+00:09:58,550 --> 00:10:00,950
+Las tres tablas que ya estaban en sala,
+
+184
+00:10:01,150 --> 00:10:03,830
+pero por este caso, su relación, los unique
+
+185
+00:10:03,830 --> 00:10:07,650
+constraints y el index.
+
+186
+00:10:08,570 --> 00:10:11,970
+Aquí tenemos los paneles, cada uno donde va
+
+187
+00:10:11,970 --> 00:10:15,310
+a ser registrar correo electrónico, añadir personas, los
+
+188
+00:10:15,310 --> 00:10:16,170
+botones y todo esto.
+
+189
+00:10:16,930 --> 00:10:19,830
+Y esto es principalmente para que se usa
+
+190
+00:10:19,830 --> 00:10:21,950
+el botón dentro de la aplicación y no
+
+191
+00:10:21,950 --> 00:10:23,710
+del navegador, como tú puedes ver.
+
+192
+00:10:24,030 --> 00:10:26,610
+Quería que la cancelar confirmación no era un
+
+193
+00:10:26,610 --> 00:10:29,390
+botón del navegador, sino dentro de la aplicación.
+
+194
+00:10:31,710 --> 00:10:34,750
+Ahora vamos a los notas.
+
+195
+00:10:36,070 --> 00:10:39,150
+Aquí lo tenemos.
+
+196
+00:10:40,270 --> 00:10:42,550
+Same room, same start time, cannot be reserved.
+
+197
+00:10:42,730 --> 00:10:44,670
+El primero tiene el código de creado y
+
+198
+00:10:44,670 --> 00:10:47,230
+el segundo, el conflicto.
+
+199
+00:10:47,910 --> 00:10:50,150
+Reserve two books at the same time, la
+
+200
+00:10:50,150 --> 00:10:53,930
+misma cosa y que no deja horas y
+
+201
+00:10:53,930 --> 00:10:55,530
+media ni nada de eso.
+
+202
+00:10:57,560 --> 00:10:58,920
+Y para los caracteres también.
+
+203
+00:11:01,860 --> 00:11:04,380
+Para esta prueba yo utilicé PyTest obviamente y
+
+204
+00:11:04,380 --> 00:11:07,920
+SQLite, que es como una base de datos
+
+205
+00:11:07,920 --> 00:11:10,620
+temporal para la prueba, de manera que no
+
+206
+00:11:10,620 --> 00:11:12,900
+modifica mi base de datos principal de MySQL.
+
+207
+00:11:13,840 --> 00:11:16,880
+Eso crea pruebas para averiguar situaciones como reservaciones
+
+208
+00:11:16,880 --> 00:11:20,240
+duplicadas, obviamente, información inválida y cancelaciones.
+
+209
+00:11:21,960 --> 00:11:23,060
+Como tú puedes ver.
+
+210
+00:11:24,680 --> 00:11:26,460
+Ahora voy a enseñar PyTest.
+
+211
+00:11:41,250 --> 00:11:43,150
+Para mí había un montón de limitaciones y
+
+212
+00:11:43,150 --> 00:11:46,350
+cosas que yo cambiaría, pero añadiría una opción
+
+213
+00:11:46,350 --> 00:11:50,490
+de eliminar usuarios, editar reservaciones y crear tablas.
+
+214
+00:11:51,010 --> 00:11:54,050
+Pero como en este proyecto, yo aprendí un
+
+215
+00:11:54,050 --> 00:11:56,370
+montón de cómo funciona la aplicación.
+
+216
+00:11:57,630 --> 00:12:01,890
+Cómo comunicarse mediante un API, la funcionalidad del
+
+217
+00:12:01,890 --> 00:12:06,170
+front-end utilizando JavaScript y que requiere un
+
+218
+00:12:06,170 --> 00:12:08,890
+montón de planificación, pruebas y que tengo que
+
+219
+00:12:08,890 --> 00:12:12,330
+tomar las decisiones sobre cómo los usuarios van
+
+220
+00:12:12,330 --> 00:12:14,150
+a interactuar con el sistema.
+
+221
+00:12:15,270 --> 00:12:17,390
+Eso he aprendido un montón de cosas en
+
+222
+00:12:17,390 --> 00:12:18,150
+este proyecto.
+
+223
+00:12:18,950 --> 00:12:21,210
+Gracias por su atención y aquí termina el video.
+
